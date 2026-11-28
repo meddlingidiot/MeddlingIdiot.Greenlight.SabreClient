@@ -188,6 +188,14 @@ public sealed class SabreTray : IDisposable
             Opacity("Nearly solid", 0.8),
             Opacity("Half there", 0.5),
             Opacity("Barely there", 0.3)),
+        Check("Fades when the mouse is over it",
+            () => _config.FadeUnderMouse,
+            value =>
+            {
+                _config.FadeUnderMouse = value;
+                Persist();
+                OnConfigChanged?.Invoke();
+            }),
         Submenu("Where it stands",
             Area("Above the taskbar", AreaChoice.WorkArea),
             Area("The whole screen", AreaChoice.FullScreen)),

@@ -80,6 +80,9 @@ Everything else lives on the mascot in the notification area:
 - **Sabre out** — put it away and bring it back. Clicking the icon does the same.
 - **Which way it points** — straight up, leaning either way, or laid across the screen.
 - **Blade length**, **Hilt size**, **How much glow**, **How solid**.
+- **Fades when the mouse is over it** — the sabre all but disappears while the pointer is on the
+  hilt or the lit blade, to get at whatever is underneath. Off to begin with, and never while
+  you are arranging it; clicks go through either way.
 - **Where it stands** — the desktop above the taskbar, or the whole screen.
 - **Leave the hilt when it goes dark** — on by default. A blank desktop looks like the app
   crashed; a dark hilt looks like what it is.

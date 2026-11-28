@@ -50,6 +50,21 @@ public static class DesktopArea
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SystemParametersInfoW(uint uiAction, uint uiParam, ref Rect pvParam, uint fWinIni);
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint
+    {
+        public int X, Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out NativePoint point);
+
+    /// <summary>
+    /// Where the mouse is, in physical pixels, or null on a secure desktop, where nobody may ask.
+    /// Asked for rather than listened to: a click-through window never gets pointer events.
+    /// </summary>
+    public static (int X, int Y)? Cursor() => GetCursorPos(out var p) ? (p.X, p.Y) : null;
+
     /// <summary>Where the overlay goes, in physical pixels.</summary>
     public static AreaBounds Find(AreaChoice choice)
     {

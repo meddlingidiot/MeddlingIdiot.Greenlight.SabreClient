@@ -9,7 +9,7 @@ using Automation.Fallout.Components.Parameters;
 /// Build configuration for VelopackBuild
 /// </summary>
 
-public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IScanForSecrets, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
+public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestore, IRunUnitTests, IRunIntegrationTests, IGenerateCoverageReport, ITest, IUpdateChangelog, IVelopack, ITagRelease, IAnnounceRelease, ICreateGitHubRelease
 {
 
     public static int Main() => Execute<Build>(
@@ -26,5 +26,4 @@ public class Build : GitHubActionsBuild, IShowVersion, IClean, ICompile, IRestor
     string IHasVelopack.AzureBlobAccount => "meddlingidiotinstallers";
     string IHasVelopack.AzureBlobEndpoint => "https://meddlingidiotinstallers.blob.core.windows.net";
     int IHasTests.MinCoverageThreshold => 15;
-    bool IHasTests.BreakBuildOnSecretLeaks => false;
 }

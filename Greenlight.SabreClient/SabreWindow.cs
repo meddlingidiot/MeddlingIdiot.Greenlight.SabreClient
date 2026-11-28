@@ -25,6 +25,7 @@ public sealed class SabreWindow : Window
     private readonly SabreCanvas _canvas;
     private readonly DispatcherTimer _frames;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly HoverFade _fade = new();
 
     private TimeSpan _lastFrame;
     private TimeSpan _lastHousekeeping;
@@ -130,8 +131,22 @@ public sealed class SabreWindow : Window
     /// </remarks>
     public void ApplyConfig()
     {
-        _canvas.Opacity = _config.Opacity;
+        ApplyOpacity();
         LayOutDesktop();
+    }
+
+    /// <summary>"How solid" from the tray, times however far the hover fade has got.</summary>
+    private void ApplyOpacity() => _canvas.Opacity = _config.Opacity * _fade.Value;
+
+    /// <summary>Whether the mouse is on the sabre as drawn, converted from the screen's pixels to the scene's.</summary>
+    private bool MouseOnSabre()
+    {
+        if (DesktopArea.Cursor() is not { } cursor) return false;
+
+        // The cursor is physical and absolute; the scene is logical and starts at the
+        // overlay's corner — the same split as Position against Width and Height.
+        var scaling = RenderScaling <= 0 ? 1 : RenderScaling;
+        return Scene.IsUnder(new ScenePoint((cursor.X - _area.X) / scaling, (cursor.Y - _area.Y) / scaling));
     }
 
     /// <summary>
@@ -275,6 +290,13 @@ public sealed class SabreWindow : Window
         }
 
         Scene.Advance(elapsed);
+
+        // Never while arranging: a sabre that faded out from under the mouse picking it up
+        // would be a sabre you could not see to put down. Checked every frame, as Cars does —
+        // the overlay is redrawing sixty times a second anyway.
+        var over = _config.FadeUnderMouse && !IsArranging && MouseOnSabre();
+        if (_fade.Advance(_config.FadeUnderMouse && !IsArranging, over, elapsed)) ApplyOpacity();
+
         _canvas.InvalidateVisual();
     }
 }

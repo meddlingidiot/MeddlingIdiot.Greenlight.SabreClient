@@ -14,12 +14,12 @@
     It references the SDK as a package, which is all an app of your own has to do:
       dotnet add package MeddlingIdiot.Greenlight.Sdk
 
-    net10.0-windows because the click-through overlay and the work-area maths are Win32. The
+    net11.0-windows because the click-through overlay and the work-area maths are Win32. The
     SDK itself is plain net8.0/net10.0.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Greenlight.SabreClient</RootNamespace>

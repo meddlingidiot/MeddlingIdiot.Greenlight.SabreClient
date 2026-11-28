@@ -79,6 +79,14 @@ public sealed class SabreConfig
     public double Opacity { get; set; } = 1.0;
 
     /// <summary>
+    /// Fade almost to nothing while the mouse is over the hilt or the lit blade, to get at
+    /// whatever is underneath. Off by default, as in SystemStrip and Cars: a sabre that vanishes
+    /// whenever the pointer passes reads as a sabre that keeps going out. Clicks go through it
+    /// either way.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
+    /// <summary>
     /// How wide the glow around the blade is, as a multiple of the blade itself. Low is a
     /// neon tube; high is the blade lighting up the desktop around it.
     /// </summary>
@@ -182,6 +190,7 @@ public sealed class SabreConfig
         WhenRed = other.WhenRed;
         Area = other.Area;
         Opacity = other.Opacity;
+        FadeUnderMouse = other.FadeUnderMouse;
         Glow = other.Glow;
         ShowHiltWhenOff = other.ShowHiltWhenOff;
     }

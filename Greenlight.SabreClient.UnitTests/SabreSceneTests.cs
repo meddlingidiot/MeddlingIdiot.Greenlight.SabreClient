@@ -339,6 +339,56 @@ public class SabreSceneTests
         Assert.Equal(SabreGrip.Blade, scene.HitTest(midBlade));
     }
 
+    // ── fading out of the mouse's way ─────────────────────────────────────────
+
+    [Fact]
+    public void The_mouse_is_under_the_sabre_on_the_hilt_and_the_lit_blade()
+    {
+        var scene = Scene(new SabrePlacement { AnchorX = 0.5, AnchorY = 0.9 });
+        scene.SnapLit();
+
+        var layout = scene.Measure();
+        var midHilt = new ScenePoint(
+            (layout.Pommel.X + layout.Emitter.X) / 2, (layout.Pommel.Y + layout.Emitter.Y) / 2);
+        var midBlade = new ScenePoint(
+            (layout.Emitter.X + layout.Tip.X) / 2, (layout.Emitter.Y + layout.Tip.Y) / 2);
+
+        Assert.True(scene.IsUnder(midHilt));
+        Assert.True(scene.IsUnder(midBlade));
+        Assert.False(scene.IsUnder(new ScenePoint(10, 10)));
+    }
+
+    [Fact]
+    public void A_retracted_blade_is_not_in_the_mouse_s_way()
+    {
+        // The opposite of grabbing: nothing is drawn where the blade would be, so the empty
+        // desktop there should not make the hilt fade.
+        var scene = Scene(new SabrePlacement { AnchorX = 0.5, AnchorY = 0.9 });
+
+        var layout = scene.Measure();
+        var midFullBlade = new ScenePoint(
+            (layout.Emitter.X + layout.FullTip.X) / 2, (layout.Emitter.Y + layout.FullTip.Y) / 2);
+
+        Assert.False(scene.IsUnder(midFullBlade));
+        Assert.True(scene.IsUnder(new ScenePoint(
+            (layout.Pommel.X + layout.Emitter.X) / 2, (layout.Pommel.Y + layout.Emitter.Y) / 2)));
+    }
+
+    [Fact]
+    public void Past_the_tip_of_a_half_drawn_blade_is_clear()
+    {
+        var scene = Scene(new SabrePlacement { AnchorX = 0.5, AnchorY = 0.9 });
+        scene.State = BladeState.Green;
+        Run(scene, 0.2);
+
+        var layout = scene.Measure();
+        Assert.True(layout.BladeLength > 0 && layout.Tip != layout.FullTip);
+
+        // Well beyond where the blade has got to, but short of where it will end up.
+        var ahead = layout.Tip + layout.Direction * ((layout.FullTip - layout.Tip).Length * 0.8);
+        Assert.False(scene.IsUnder(ahead));
+    }
+
     [Fact]
     public void Arrange_mode_holds_the_blade_out_with_no_greenlight_at_all()
     {
@@ -469,7 +519,7 @@ public class SabreSceneTests
     [Fact]
     public void A_dev_build_registers_itself()
     {
-        const string running = @"C:\src\Greenlight.SabreClient\bin\Debug\net10.0-windows\Greenlight.SabreClient.exe";
+        const string running = @"C:\src\Greenlight.SabreClient\bin\Debug\net11.0-windows\Greenlight.SabreClient.exe";
 
         Assert.Equal(running, WindowsStartup.Launcher(running, _ => false));
     }

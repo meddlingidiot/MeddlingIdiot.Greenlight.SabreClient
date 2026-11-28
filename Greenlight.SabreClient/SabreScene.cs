@@ -376,6 +376,25 @@ public sealed class SabreScene
     }
 
     /// <summary>
+    /// Whether the mouse is on the sabre as it is drawn right now, for fading out of its way.
+    /// </summary>
+    /// <remarks>
+    /// The same reach as <see cref="HitTest"/>, but against the blade as far as it has actually
+    /// run out rather than its full length: a retracted blade is not in anybody's way, and the
+    /// empty desktop where it would be should not make the hilt vanish.
+    /// </remarks>
+    public bool IsUnder(ScenePoint point)
+    {
+        var layout = Measure();
+
+        if (DistanceToSegment(point, layout.Pommel, layout.Emitter) <= layout.HiltWidth) return true;
+        if (layout.BladeLength <= 0) return false;
+
+        var reach = Math.Max(layout.BladeWidth * 2.2, 12);
+        return DistanceToSegment(point, layout.Emitter, layout.Tip) <= reach;
+    }
+
+    /// <summary>
     /// Carry the sabre somewhere else. <paramref name="pommel"/> is where the butt of the hilt
     /// should end up.
     /// </summary>
